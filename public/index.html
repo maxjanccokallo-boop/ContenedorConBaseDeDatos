@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>MAX PORTAFOLIO - DB Docker</title>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans">
+
+    <nav class="fixed w-full bg-slate-950/80 backdrop-blur-md z-50 border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-tight">MAX<span class="text-cyan-400">ANTONY</span></div>
+            <ul class="hidden md:flex space-x-8 text-sm font-medium">
+                <li><a href="#inicio" class="hover:text-cyan-400 transition">Inicio</a></li>
+                <li><a href="#sobre-mi" class="hover:text-cyan-400 transition">Sobre mí</a></li>
+                <li><a href="#proyectos" class="hover:text-cyan-400 transition">Proyectos</a></li>
+                <li><a href="#docker-db" class="hover:text-cyan-400 transition">Docker DB</a></li>
+                <li><a href="#contacto" class="bg-cyan-500 text-slate-900 px-4 py-2 rounded-lg font-bold hover:bg-cyan-400 transition">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="inicio" class="h-screen flex items-center justify-center text-center px-6 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-slate-800 to-slate-950">
+        <div>
+            <h1 class="text-5xl md:text-7xl font-black mb-4">Desarrollador de <span class="text-cyan-400">Software</span></h1>
+            <p class="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-8">Creando soluciones innovadoras desde Arequipa, Perú.</p>
+            <div class="flex gap-4 justify-center">
+                <a href="#proyectos" class="bg-cyan-500 text-slate-900 px-8 py-3 rounded-xl font-bold hover:bg-cyan-400 transition transform hover:-translate-y-1">Ver Proyectos</a>
+                <a href="#contacto" class="border border-slate-700 px-8 py-3 rounded-xl font-bold hover:bg-slate-800 transition">Contáctame</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="sobre-mi" class="py-24 max-w-4xl mx-auto px-6 text-center">
+        <h2 class="text-3xl font-bold mb-12 inline-block border-b-4 border-cyan-500 pb-2">Sobre mí</h2>
+        <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 shadow-xl">
+            <button id="boton-saludo" class="mb-6 border border-cyan-500/50 text-cyan-400 px-6 py-2 rounded-full hover:bg-cyan-500 hover:text-slate-900 transition font-bold">
+                Haz click acá
+            </button>
+            <p id="saludo" class="mb-6 font-bold text-lg min-h-[28px] italic text-cyan-400"></p>
+            <p class="text-slate-400 leading-relaxed text-lg">
+                Estudiante de Diseño y Desarrollo de Software en Tecsup. Apasionado por la tecnología, el desarrollo web y la implementación de hardware como Arduino y ESP32.
+            </p>
+        </div>
+    </section>
+
+    <section id="docker-db" class="py-24 bg-slate-900/30">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-4 text-center">Registros en <span class="text-cyan-400">MySQL (Docker)</span></h2>
+            <p class="text-center text-slate-400 mb-12 text-sm italic">Datos generados aleatoriamente y obtenidos desde el contenedor.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 shadow-xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Usuarios</h3>
+                        <button onclick="cargarUsuarios()" class="bg-cyan-500/10 text-cyan-400 border border-cyan-500/50 px-3 py-1 rounded-lg text-xs hover:bg-cyan-500 hover:text-slate-900 transition font-bold">
+                            Generar Usuario
+                        </button>
+                    </div>
+                    <div class="overflow-y-auto max-h-60 custom-scrollbar">
+                        <ul id="lista-usuarios" class="space-y-3">
+                            <li class="text-slate-500 text-sm">Cargando base de datos...</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900 p-8 rounded-3xl border border-slate-800 shadow-xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-bold text-white">Productos</h3>
+                        <button onclick="cargarProductos()" class="bg-cyan-500/10 text-cyan-400 border border-cyan-500/50 px-3 py-1 rounded-lg text-xs hover:bg-cyan-500 hover:text-slate-900 transition font-bold">
+                            Generar Producto
+                        </button>
+                    </div>
+                    <div class="overflow-y-auto max-h-60 custom-scrollbar">
+                        <ul id="lista-productos" class="space-y-3">
+                            <li class="text-slate-500 text-sm">Cargando base de datos...</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos" class="py-24 bg-slate-900/50">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-16 text-center">Proyectos</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-950 p-8 rounded-3xl border border-slate-800 hover:border-cyan-500 transition group">
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-cyan-400">Sillar ARtisan</h3>
+                    <p class="text-slate-400 text-sm mb-6">Aplicación móvil con Realidad Aumentada para el turismo en el centro histórico.</p>
+                    <small class="text-cyan-500 font-mono">Android Studio / ARCore</small>
+                </div>
+                <div class="bg-slate-950 p-8 rounded-3xl border border-slate-800 hover:border-cyan-500 transition group">
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-cyan-400">MAYSTILOS</h3>
+                    <p class="text-slate-400 text-sm mb-6">E-commerce de ropa con panel de administración personalizado.</p>
+                    <small class="text-cyan-500 font-mono">PHP / Laravel / MySQL</small>
+                </div>
+                <div class="bg-slate-950 p-8 rounded-3xl border border-slate-800 hover:border-cyan-500 transition group">
+                    <h3 class="text-xl font-bold mb-4 group-hover:text-cyan-400">ChromaSonic</h3>
+                    <p class="text-slate-400 text-sm mb-6">Proyecto de desarrollo móvil enfocado en la experiencia de usuario.</p>
+                    <small class="text-cyan-500 font-mono">Java / Android Studio</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-24">
+        <div class="max-w-xl mx-auto bg-slate-900 p-10 rounded-3xl border border-slate-800 shadow-2xl px-6">
+            <h2 class="text-3xl font-bold mb-8 text-center">Contacto</h2>
+            <form action="/enviar-contacto" method="POST" class="space-y-6">
+                <input type="text" name="nombre" placeholder="Nombre completo" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 outline-none focus:ring-2 focus:ring-cyan-500">
+                <input type="email" name="email" placeholder="Correo electrónico" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 outline-none focus:ring-2 focus:ring-cyan-500">
+                <textarea name="mensaje" placeholder="Escribe tu mensaje aquí..." rows="5" required class="w-full bg-slate-950 border border-slate-800 rounded-xl p-4 outline-none focus:ring-2 focus:ring-cyan-500"></textarea>
+                <button type="submit" class="w-full bg-cyan-500 text-slate-900 font-black py-4 rounded-xl hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/20">Enviar Solicitud</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-slate-500 border-t border-slate-900">
+        <p>&copy; 2026 Max Antony Janccokallo. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
